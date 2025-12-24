@@ -1,1 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浪漫圣诞树</title>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        .info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">Merry Christmas</div>
+    <script>
+        // 初始化场景、相机、渲染器
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
 
+        // 轨道控制器
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+
+        // 生成粒子
+        const particleCount = 10000;
+        const particles = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        // 树顶爱心
+        for (let i = 0; i < 500; i++) {
+            const x = Math.random() * 10 - 5;
+            const y = Math.random() * 5 - 10;
+            const z = Math.random() * 20 + 20;
+            positions[i * 3] = x;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = z;
+            colors[i * 3] = 1;    // 红色
+            colors[i * 3 + 1] = 0;
+            colors[i * 3 + 2] = 0;
+        }
+
+        // 树身
+        for (let i = 500; i < 5000; i++) {
+            const x = Math.random() * 30 - 15;
+            const y = Math.random() * 20 - 10;
+            const z = Math.random() * 30;
+            positions[i * 3] = x;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = z;
+            colors[i * 3] = 1;    // 粉色
+            colors[i * 3 + 1] = 0.6;
+            colors[i * 3 + 2] = 0.8;
+        }
+
+        // 地面雪花
+        for (let i = 5000; i < particleCount; i++) {
+            const x = Math.random() * 60 - 30;
+            const y = Math.random() * 40 - 20;
+            const z = Math.random() * 10;
+            positions[i * 3] = x;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = z;
+            colors[i * 3] = 1;    // 白色
+            colors[i * 3 + 1] = 1;
+            colors[i * 3 + 2] = 1;
+        }
+
+        particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        particles.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        // 粒子材质
+        const material = new THREE.PointsMaterial({
+            size: 0.5,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.8
+        });
+
+        // 粒子网格
+        const particleSystem = new THREE.Points(particles, material);
+        scene.add(particleSystem);
+
+        // 相机位置
+        camera.position.z = 50;
+
+        // 窗口大小变化处理
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // 动画循环
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        有生命的();
+    </脚本>
+</身体>
+</超文本标记语言><!文档类型html >
+<超文本标记语言 语言=“zh-CN”>
+<头>
+    <自指的 字符集=“UTF八号”>
+    <自指的 名字="视窗" 内容=宽度=设备宽度，初始比例=1.0>
+    <标题>浪漫圣诞树</标题>
+    <脚本 科学研究委员会=" https://cdn . jsdelivr . net/NPM/three @ 0 . 132 . 2/build/three . min . js "></script>
+    <脚本 科学研究委员会=" https://cdn . jsdelivr . net/NPM/three @ 0 . 132 . 2/examples/js/controls/orbitcontrols . js "></script>
+    <风格>
+        身体 {
+            边缘: 0;
+            泛滥: 隐藏的;
+            背景: #000;
+        }
+        .信息 {
+            位置: 绝对的;
+            top: 10px;
+            left: 10px;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">Merry Christmas</div>
+    <script>
+        // 初始化场景、相机、渲染器
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // 轨道控制器
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+
+        // 生成粒子
+        const particleCount = 10000;
+        const particles = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        // 树顶爱心
+        for (let i = 0; i < 500; i++) {
+            const x = Math.random() * 10 - 5;
+            const y = Math.random() * 5 - 10;
+            const z = Math.random() * 20 + 20;
+            positions[i * 3] = x;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = z;
+            colors[i * 3] = 1;    // 红色
+            colors[i * 3 + 1] = 0;
+            colors[i * 3 + 2] = 0;
+        }
+
+        // 树身
+        for (let i = 500; i < 5000; i++) {
+            const x = Math.random() * 30 - 15;
+            const y = Math.random() * 20 - 10;
+            const z = Math.random() * 30;
+            positions[i * 3] = x;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = z;
+            colors[i * 3] = 1;    // 粉色
+            colors[i * 3 + 1] = 0.6;
+            colors[i * 3 + 2] = 0.8;
+        }
+
+        // 地面雪花
+        for (let i = 5000; i < particleCount; i++) {
+            const x = Math.random() * 60 - 30;
+            常数 y = 数学.随意() * 40 - 20;
+            常数 z = 数学.随意() * 10;
+            位置[我 * 3] = x;
+            位置[我 * 3 + 1] = y;
+            位置[我 * 3 + 2] = z;
+            颜色；色彩；色调[我 * 3] = 1;    // 白色
+            颜色；色彩；色调[我 * 3 + 1] = 1;
+            颜色；色彩；色调[我 * 3 + 2] = 1;
+        }
+
+        微粒.setAttribute('位置', 新的 三.缓冲属性(位置, 3));
+        微粒.setAttribute('颜色', new THREE.BufferAttribute(colors, 3));
+
+        // 粒子材质
+        常数 材料 = 新的 三.点数材料({
+            大小: 0.5,
+            顶点颜色: 真实的,
+            透明的: 真实的,
+            不透明: 0.8
+        });
+
+        // 粒子网格
+        常数 粒子系统 = 新的 三.点(微粒, material);
+        事件.增加(粒子系统);
+
+        // 相机位置
+        照相机.位置.z = 50;
+
+        // 窗口大小变化处理
+        窗户.addEventListener('调整大小', () => {
+            照相机.方面 = 窗户.内部宽度 / window.innerHeight;
+            照相机.updateProjectionMatrix();照相机.updateProjectionMatrix();
+            渲染器.集合大小(窗户.内部宽度, window.innerHeight);渲染器.集合大小(窗户.内部宽度, window.innerHeight);
+        });
+
+        // 动画循环
+        功能 有生命的() {
+            requestAnimationFrame(有生命的);requestAnimationFrame(有生命的);
+            控制.更新();
+            渲染器.提供；给予(事件, 照相机);
+        }
+        有生命的();
+    </脚本>
+</身体>
+              </html>
